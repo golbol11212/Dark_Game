@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON NEXUS | Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'neon/auth.css' %}">
+</head>
+<body>
+
+    <div id="cursor-dot"></div>
+    <div id="cursor-outline"></div>
+
+    <div class="scanlines"></div>
+    <canvas id="sparks"></canvas>
+
+    <div class="auth-viewport">
+        <div class="forms-slider" id="slider">
+            
+            <div class="form-page" id="page-login">
+                <h2 class="glitch-title">Authorize</h2>
+
+                {% if login_error %}
+                  <div style="color:#ff6b6b; font-family:'JetBrains Mono'; font-size:0.75rem; margin-bottom:16px;">
+                    {{ login_error }}
+                  </div>
+                {% endif %}
+
+                <form method="post" autocomplete="off">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="login" />
+
+                    <div class="input-group">
+                        <input type="text" name="username" class="field" required autocomplete="off">
+                        <label class="label">User_Identity</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password" class="field" required>
+                        <label class="label">Access_Key</label>
+                    </div>
+                    <button class="btn-cyber" type="submit">LINK_START</button>
+                </form>
+
+                <div class="switch-text">Unknown signal? <span onclick="goTo('register')">REGISTER_ID</span></div>
+            </div>
+
+            <div class="form-page inactive" id="page-register">
+                <h2 class="glitch-title" style="color: var(--accent-purple);">Register</h2>
+
+                {% if register_error %}
+                  <div style="color:#ff6b6b; font-family:'JetBrains Mono'; font-size:0.75rem; margin-bottom:16px;">
+                    {{ register_error }}
+                  </div>
+                {% endif %}
+
+                <form method="post" autocomplete="off">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="register" />
+
+                    <div class="input-group">
+                        <input type="text" name="username" class="field" required autocomplete="off">
+                        <label class="label">New_Identity</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" name="email" class="field" required autocomplete="off">
+                        <label class="label">Neural_Mail</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password1" class="field" required>
+                        <label class="label">Security_Key</label>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" name="password2" class="field" required>
+                        <label class="label">Security_Key_Repeat</label>
+                    </div>
+
+                    <button class="btn-cyber" type="submit" style="border-color: var(--accent-purple); color: var(--accent-purple);">CREATE_LINK</button>
+                </form>
+
+                <div class="switch-text">Existing ID? <span onclick="goTo('login')">RETURN_TO_BASE</span></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{% static 'neon/auth.js' %}"></script>
+</body>
+</html>

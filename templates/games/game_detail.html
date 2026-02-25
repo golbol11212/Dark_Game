@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.title }}{% endblock %}
+
+{% block content %}
+  <div class="row">
+    <div>
+      <h1>{{ game.title }}</h1>
+      <p class="muted">{{ game.description }}</p>
+      <p class="muted">Демо: заготовка под 2D-игру на canvas. Здесь можно подключить JS-логику игры.</p>
+    </div>
+    <div class="right">
+      <a class="btn" href="{% url 'game_list' %}">← К списку</a>
+    </div>
+  </div>
+
+  {% if game.slug == "shadow-core-collector" %}
+    {# Полноэкранная игра-страница (отдельный шаблон) #}
+    {% include "games/shadow-core-collector.html" %}
+  {% elif game.slug == "cube-siege-hardcore" %}
+    {# Полноэкранная игра-страница (отдельный шаблон) #}
+    {% include "games/cube-siege-hardcore.html" %}
+  {% else %}
+    <div class="card">
+      <canvas id="gameCanvas" width="640" height="360" class="canvas"></canvas>
+      <div class="muted small">Подсказка: открой DevTools Console — там будет лог.</div>
+    </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("gameCanvas");
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#0b1220";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#22c55e";
+        ctx.font = "20px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+        ctx.fillText("{{ game.title|escapejs }} (заготовка)", 20, 40);
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "14px system-ui, -apple-system, Segoe UI, Roboto, Arial";
+        ctx.fillText("Тут будет твоя 2D игра. Добавь JS в static/games/{{ game.slug }}.js", 20, 70);
+
+        console.log("Loaded game:", "{{ game.slug|escapejs }}");
+      })();
+    </script>
+  {% endif %}
+{% endblock %}

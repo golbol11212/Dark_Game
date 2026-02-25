@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON NEXUS | 2D Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'neon/mal.css' %}">
+</head>
+<body>
+
+    <div class="scanlines"></div>
+
+    <div class="loader">
+        <div class="loader-text">INITIALIZING SYSTEM...</div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <header>
+        <div class="logo">NEON <span>NEXUS</span></div>
+        <nav>
+            <ul>
+                <li><a href="/">Games</a></li>
+                {% if user.is_authenticated %}
+                  <li>
+                    <span class="user-badge">
+                      <span class="user-dot"></span>
+                      <span class="user-name">{{ user.username }}</span>
+                    </span>
+                  </li>
+                  <li><a href="/accounts/logout/">Logout</a></li>
+                {% else %}
+                  <li><a href="/accounts/terminal/">Login</a></li>
+                {% endif %}
+                <li><a href="#contact">Contact</a></li> 
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content reveal">
+            <p class="subtitle">WEB 3.0 GAMING ARCHIVE</p>
+            <h1>DIGITAL<br>IMMERSION</h1>
+            <p class="subtitle" style="margin-top: 1rem;">Коллекция минималистичных инди-проектов, <br>созданных для чистого геймплея.</p>
+            <a class="btn-glitch" href="/">EXPLORE GRID</a>
+        </div>
+    </section>
+
+    <div class="stats-bar reveal">
+        <div class="stat-item">
+            <span class="stat-num">124</span>
+            <span class="stat-label">Игры онлайн</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">8.5K</span>
+            <span class="stat-label">Игроков</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-num">24/7</span>
+            <span class="stat-label">Доступ</span>
+        </div>
+    </div>
+
+    <section class="featured reveal">
+        <div class="featured-text">
+            <span class="section-tag">GAME OF THE MONTH</span>
+            <h2>CYBER DRIFTER</h2>
+            <p style="color: #888; margin-bottom: 2rem; max-width: 500px;">
+                Погрузись в ночной мегаполис. Управляй ховер-байком, уходи от погони дронов корпорации и доставляй зашифрованные данные. Невероятный саундтрек в жанре Synthwave и пиксельная графика высокой четкости.
+            </p>
+            <button class="btn-glitch" style="font-size: 0.9rem;">PLAY NOW</button>
+        </div>
+        <div class="featured-img">
+            IMG
+        </div>
+    </section>
+
+    <section class="games-section">
+        <div class="grid-header reveal">
+            <h2>LIBRARY</h2>
+            <a href="/" style="color: var(--accent-cyan); font-size: 0.9rem;">VIEW ALL &rarr;</a>
+        </div>
+
+        <div class="games-grid">
+            <div class="game-card reveal">
+                <div class="card-thumb">RPG</div>
+                <div class="card-info">
+                    <div class="card-title">Shadow Core</div>
+                    <div class="card-meta">
+                        <span>Action RPG</span>
+                        <span>★ 4.8</span>
+                    </div>
+                    <a class="card-btn" href="/games/shadow-core-collector/">Launch</a>
+                </div>
+            </div>
+
+            <div class="game-card reveal">
+                <div class="card-thumb">TD</div>
+                <div class="card-info">
+                    <div class="card-title">Cube Siege</div>
+                    <div class="card-meta">
+                        <span>Tower Defense</span>
+                        <span>★ 4.7</span>
+                    </div>
+                    <a class="card-btn" href="/games/cube-siege-hardcore/">Launch</a>
+                </div>
+            </div>
+
+            <div class="game-card reveal">
+                <div class="card-thumb">ARC</div>
+                <div class="card-info">
+                    <div class="card-title">Neon Ball</div>
+                    <div class="card-meta">
+                        <span>Arcade</span>
+                        <span>★ 4.2</span>
+                    </div>
+                    <button class="card-btn">Launch</button>
+                </div>
+            </div>
+
+            <div class="game-card reveal">
+                <div class="card-thumb">SHT</div>
+                <div class="card-info">
+                    <div class="card-title">Void Sniper</div>
+                    <div class="card-meta">
+                        <span>Shooter</span>
+                        <span>★ 4.9</span>
+                    </div>
+                    <button class="card-btn">Launch</button>
+                </div>
+            </div>
+
+             <div class="game-card reveal">
+                <div class="card-thumb">STR</div>
+                <div class="card-info">
+                    <div class="card-title">Base Defense</div>
+                    <div class="card-meta">
+                        <span>Strategy</span>
+                        <span>★ 4.6</span>
+                    </div>
+                    <button class="card-btn">Launch</button>
+                </div>
+            </div>
+
+             <div class="game-card reveal">
+                <div class="card-thumb">RCE</div>
+                <div class="card-info">
+                    <div class="card-title">Pixel Racer</div>
+                    <div class="card-meta">
+                        <span>Racing</span>
+                        <span>★ 4.7</span>
+                    </div>
+                    <button class="card-btn">Launch</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter reveal">
+        <h2 style="font-size: 2rem;">JOIN THE NETWORK</h2>
+        <p style="color: #666; margin-top: 1rem;">Получай уведомления о новых релизах и закрытых бета-тестах.</p>
+        <div class="input-group">
+            <input type="email" placeholder="Enter your email...">
+            <button class="btn-glitch" style="padding: 12px 20px;">SUBSCRIBE</button>
+        </div>
+    </section>
+
+    <section class="contact-section reveal" id="contact">
+        <div class="contact-container">
+            <span class="section-tag">SECURE CHANNEL</span>
+            <h2>CONTACT US</h2>
+            <p style="color: #888; max-width: 500px;">
+                Обнаружили баг в матрице? Есть предложение о сотрудничестве? Отправьте зашифрованный пакет данных нашей команде.
+            </p>
+            
+            <form class="contact-form">
+                <input type="text" placeholder="ID / Username" required>
+                <input type="email" placeholder="Comm-Link (Email)" required>
+                <textarea placeholder="Enter message payload..." required></textarea>
+                <button type="submit" class="btn-glitch" style="align-self: flex-start;">SEND DATA</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <div class="contact-info-item">
+                <span>FREQUENCY</span>
+                <p>144.05 MHz</p>
+            </div>
+            <div class="contact-info-item">
+                <span>TERMINAL NODE</span>
+                <p>Sector 7G, Neo-City</p>
+            </div>
+            <div class="contact-info-item">
+                <span>DIRECT LINK</span>
+                <p>sysadmin@neonnexus.net</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 NEON NEXUS. All systems operational.</p>
+    </footer>
+
+    <script src="{% static 'neon/mal.js' %}"></script>
+</body>
+</html>

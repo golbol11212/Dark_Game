@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Игры{% endblock %}
+
+{% block content %}
+  <h1>Игры</h1>
+
+  <div class="grid">
+    {% for g in games %}
+      <a class="card card-link" href="{% url 'game_detail' g.slug %}">
+        <h3>{{ g.title }}</h3>
+        <p class="muted">{{ g.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}2D Games{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <a class="brand" href="{% url 'home' %}">2D Games</a>
+
+        <nav class="nav">
+          <a href="{% url 'home' %}">Игры</a>
+          {% if user.is_authenticated %}
+            <span class="muted">Привет, {{ user.username }}</span>
+            <a href="{% url 'logout' %}">Выйти</a>
+          {% else %}
+            <a class="btn" href="{% url 'auth_terminal' %}">Войти</a>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      {% if messages %}
+        <div class="messages">
+          {% for message in messages %}
+            <div class="message {{ message.tags }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container muted">Django + 2D games</div>
+    </footer>
+  </body>
+</html>

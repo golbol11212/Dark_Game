@@ -1,0 +1,212 @@
+/* Extracted from templates/accounts/auth.html */
+
+:root {
+  --bg-deep: #020205;
+  --bg-panel: rgba(8, 8, 12, 0.98);
+  --accent-cyan: #00f0ff;
+  --accent-purple: #bc13fe;
+  --text-main: #e0e0e0;
+  --easing: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* remove default cursor */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: "Inter", sans-serif;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* custom cursor */
+#cursor-dot {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10001;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.3s;
+}
+
+#cursor-outline {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--accent-cyan);
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out, width 0.3s, height 0.3s, border-color 0.3s;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+}
+
+.cursor-hover #cursor-dot {
+  background: var(--accent-purple);
+  width: 4px;
+  height: 4px;
+}
+.cursor-hover #cursor-outline {
+  width: 50px;
+  height: 50px;
+  border-color: var(--accent-purple);
+  border-width: 2px;
+  box-shadow: 0 0 20px rgba(188, 19, 254, 0.4);
+}
+
+.cursor-click #cursor-outline {
+  transform: translate(-50%, -50%) scale(0.7);
+  background: rgba(0, 240, 255, 0.1);
+}
+
+/* effects */
+#sparks {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%);
+  background-size: 100% 4px;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* card */
+.auth-viewport {
+  width: 400px;
+  background: var(--bg-panel);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  backdrop-filter: blur(30px);
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+}
+
+.auth-viewport::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+}
+
+.forms-slider {
+  display: flex;
+  width: 200%;
+  transition: transform 0.8s var(--easing);
+}
+
+.form-page {
+  width: 50%;
+  padding: 60px 45px;
+  transition: 0.5s;
+}
+.form-page.inactive {
+  opacity: 0;
+  filter: blur(10px);
+  transform: scale(0.95);
+}
+
+.glitch-title {
+  font-family: "Orbitron";
+  font-size: 1.5rem;
+  text-align: center;
+  letter-spacing: 6px;
+  margin-bottom: 40px;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* fields */
+.input-group {
+  position: relative;
+  margin-bottom: 35px;
+}
+.field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #222;
+  padding: 10px 0;
+  color: #fff;
+  font-family: "JetBrains Mono";
+  outline: none;
+  transition: 0.3s;
+}
+.field:focus {
+  border-bottom-color: var(--accent-cyan);
+}
+.label {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  color: #444;
+  font-family: "Orbitron";
+  font-size: 0.6rem;
+  pointer-events: none;
+  transition: 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.field:focus ~ .label,
+.field:valid ~ .label {
+  top: -20px;
+  color: var(--accent-cyan);
+  font-size: 0.5rem;
+}
+
+/* buttons */
+.btn-cyber {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 1px solid var(--accent-cyan);
+  color: var(--accent-cyan);
+  font-family: "Orbitron";
+  font-weight: bold;
+  letter-spacing: 4px;
+  transition: 0.4s;
+  margin-top: 10px;
+}
+.btn-cyber:hover {
+  background: var(--accent-cyan);
+  color: #000;
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+}
+
+.switch-text {
+  text-align: center;
+  margin-top: 30px;
+  font-family: "JetBrains Mono";
+  font-size: 0.65rem;
+  color: #444;
+}
+.switch-text span {
+  color: var(--accent-purple);
+  text-decoration: underline;
+}
