@@ -23,6 +23,11 @@ GAMES = [
         "title": "CUBE SIEGE — Hardcore TD",
         "description": "Tower Defense: строй башни, переживай волны, прокачивайся.",
     },
+    {
+        "slug": "neon-cord-v5",
+        "title": "NEON CORD v5 — Maze Descent",
+        "description": "Неоновый спуск в лабиринт: хабы, провод, враги, босс и магазин.",
+    },
 ]
 
 
@@ -46,7 +51,7 @@ def game_detail(request, slug: str):
         raise Http404("Игра не найдена")
 
     # Для полноэкранных игр отдаём отдельный шаблон напрямую (без base.html/шапки)
-    if slug in {"shadow-core-collector", "cube-siege-hardcore"}:
+    if slug in {"shadow-core-collector", "cube-siege-hardcore", "neon-cord-v5"}:
         return render(request, f"games/{slug}.html", {"game": game})
 
     return render(request, "games/game_detail.html", {"game": game})
